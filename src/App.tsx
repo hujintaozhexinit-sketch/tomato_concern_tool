@@ -210,6 +210,17 @@ export default function App() {
     return () => clearTimeout(t);
   }, [toast]);
 
+  /* ---- 首次访问欢迎 ---- */
+  const welcomedRef = useRef(false);
+  useEffect(() => {
+    if (welcomedRef.current) return;
+    welcomedRef.current = true;
+    if (Object.keys(stats.days).length === 0) {
+      setToast({ id: Date.now(), tone: "info", title: "欢迎使用番茄专注", desc: "数据仅保存在此浏览器，刷新也不丢失" });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   /* ---- 标题栏倒计时 ---- */
   useEffect(() => {
     document.title = running
